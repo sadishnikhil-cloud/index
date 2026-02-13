@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Quicksand:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --rose-pink: #ff6b9d;
+            --deep-rose: #c44569;
+            --soft-pink: #ffeef4;
+            --cream: #fff5f7;
+            --gold: #d4af37;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffeef4 0%, #ffe5ec 50%, #ffc7d8 100%);
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts background animation */
+        body::before {
+            content: '❤️ 💕 💖 💗 ❤️ 💕 💖 💗';
+            position: fixed;
+            top: -50px;
+            left: 0;
+            right: 0;
+            font-size: 30px;
+            opacity: 0.1;
+            animation: float-hearts 30s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes float-hearts {
+            from { transform: translateY(0); }
+            to { transform: translateY(100vh); }
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--deep-rose);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(196, 69, 105, 0.2);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--deep-rose);
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Heart Grid Container */
+        .heart-grid {
+            display: inline-grid;
+            grid-template-columns: repeat(5, 80px);
+            grid-template-rows: repeat(5, 80px);
+            gap: 10px;
+            margin: 0 auto 50px;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 1s forwards;
+        }
+
+        /* Heart shape positioning using grid */
+        .cube {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--rose-pink), var(--deep-rose));
+            border-radius: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cube::before {
+            content: '❤️';
+            opacity: 0.3;
+        }
+
+        .cube:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 6px 25px rgba(255, 107, 157, 0.5);
+        }
+
+        .cube.revealed {
+            background: white;
+            transform: rotateY(180deg);
+        }
+
+        .cube.revealed::before {
+            display: none;
+        }
+
+        .cube img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .cube.revealed img {
+            opacity: 1;
+        }
+
+        /* Heart shape - hide cubes that aren't part of the heart */
+        .cube:nth-child(1),
+        .cube:nth-child(5),
+        .cube:nth-child(21),
+        .cube:nth-child(24),
+        .cube:nth-child(25) {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Valentine Question Section */
+        .valentine-question {
+            display: none;
+            opacity: 0;
+            animation: scaleIn 0.5s ease-out forwards;
+        }
+
+        .valentine-question.show {
+            display: block;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .question-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--deep-rose);
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(196, 69, 105, 0.2);
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            min-height: 100px;
+        }
+
+        button {
+            padding: 20px 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, var(--rose-pink), var(--deep-rose));
+            color: white;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(255, 107, 157, 0.5);
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #e0e0e0, #b0b0b0);
+            color: #666;
+            position: absolute;
+            transition: all 0.2s ease;
+        }
+
+        /* Success message */
+        .success-message {
+            display: none;
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: var(--deep-rose);
+            animation: heartBeat 1s ease-in-out infinite;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Progress indicator */
+        .progress {
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            color: var(--deep-rose);
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .heart-grid {
+                grid-template-columns: repeat(5, 50px);
+                grid-template-rows: repeat(5, 50px);
+                gap: 8px;
+            }
+
+            .cube {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+
+            .question-text {
+                font-size: 2rem;
+            }
+
+            button {
+                padding: 15px 35px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>For My Beautiful Wife ❤️</h1>
+        <p class="subtitle">Click each heart to reveal our memories...</p>
+        
+        <div class="progress">
+            <span id="revealed-count">0</span> / <span id="total-count">0</span> revealed
+        </div>
+
+        <div class="heart-grid" id="heartGrid"></div>
+
+        <div class="valentine-question" id="valentineQuestion">
+            <p class="question-text">Will You Be My Valentine? 💕</p>
+            <div class="buttons-container">
+                <button class="yes-btn" onclick="sayYes()">Yes! ❤️</button>
+                <button class="no-btn" id="noBtn">No</button>
+            </div>
+        </div>
+
+        <div class="success-message" id="successMessage">
+            ❤️ I Love You Forever! ❤️
+        </div>
+    </div>
+
+    <script>
+        // Your beautiful couple photos! ❤️
+        const images = [
+            'https://i.ibb.co/8nrj7NFK/IMG-6757.jpg',
+            'https://i.ibb.co/F4WjhmDB/IMG-6596.jpg',
+            'https://i.ibb.co/jZ84YzPb/IMG-6217.jpg',
+            'https://i.ibb.co/6RgPM8bR/IMG-5884.jpg',
+            'https://i.ibb.co/M5ByyzLC/IMG-5864.jpg',
+            'https://i.ibb.co/FPMmwmt/IMG-5746.jpg',
+            'https://i.ibb.co/zqNhFWh/IMG-5542.jpg',
+            'https://i.ibb.co/Jwm9STR6/0b508534-92e2-4319-a6ef-de63bc21ddf8.jpg',
+            'https://i.ibb.co/tMrV2krj/4a2c1498-0aaf-484f-af3b-68d8342ac6e3.jpg',
+            'https://i.ibb.co/pBwPTf20/5a703571-6b33-4869-9a41-ba47e5b764f8.jpg',
+            'https://i.ibb.co/0jWLPYHz/5cc7c168-ebb6-45d8-9340-23e380d6e567.jpg',
+            'https://i.ibb.co/fGSbMnfw/6fe7a4a3-9f98-47e6-b5c4-a55218693911.jpg',
+            'https://i.ibb.co/QvZXgVyS/422f69ab-b611-4cc8-9783-753c92d5a902.jpg',
+            'https://i.ibb.co/TMXZW43v/18c01e4c-1281-49d0-a029-ec76826d5e9a.jpg',
+            'https://i.ibb.co/YFy6MM6Y/beee6507-4f60-4f81-a9b4-e9ce9d70529e.jpg',
+            'https://i.ibb.co/S7yKGvHv/fe6e5646-40ff-41ba-a985-2ab88aaa58e6.jpg',
+            'https://i.ibb.co/wNhydgLn/cc9d3a73-3a27-46d9-afe2-69207162041a.jpg',
+            'https://i.ibb.co/bD9bV8s/a7bf8e47-4d68-4d8b-b20b-aa31fc79efd0.jpg',
+            'https://i.ibb.co/JFxYwSX0/cc780e50-15a0-475e-ac29-49d74bc91cd8.jpg',
+            'https://i.ibb.co/bgbPP3Vp/f6ebeedd-3c4f-47ae-8425-68801195b89d.jpg'
+        ];
+
+        const heartGrid = document.getElementById('heartGrid');
+        const valentineQuestion = document.getElementById('valentineQuestion');
+        const successMessage = document.getElementById('successMessage');
+        const noBtn = document.getElementById('noBtn');
+        const revealedCountEl = document.getElementById('revealed-count');
+        const totalCountEl = document.getElementById('total-count');
+
+        let revealedCount = 0;
+        const totalCubes = 25; // Total grid cells (5x5)
+        const validCubes = 20; // Cubes that are part of the heart
+
+        totalCountEl.textContent = validCubes;
+
+        // Hidden cube positions (0-indexed): 0, 4, 20, 23, 24
+        const hiddenPositions = [0, 4, 20, 23, 24];
+        
+        // Create the grid
+        let imageIndex = 0;
+        for (let i = 0; i < totalCubes; i++) {
+            const cube = document.createElement('div');
+            cube.className = 'cube';
+            
+            const img = document.createElement('img');
+            
+            // Only assign image if this cube is visible (not hidden)
+            if (!hiddenPositions.includes(i)) {
+                img.src = images[imageIndex];
+                imageIndex++;
+            }
+            
+            cube.appendChild(img);
+            cube.addEventListener('click', () => revealCube(cube));
+            heartGrid.appendChild(cube);
+        }
+
+        function revealCube(cube) {
+            if (!cube.classList.contains('revealed') && cube.style.opacity !== '0') {
+                cube.classList.add('revealed');
+                revealedCount++;
+                revealedCountEl.textContent = revealedCount;
+
+                if (revealedCount === validCubes) {
+                    setTimeout(() => {
+                        heartGrid.style.display = 'none';
+                        document.querySelector('.subtitle').style.display = 'none';
+                        document.querySelector('.progress').style.display = 'none';
+                        valentineQuestion.classList.add('show');
+                    }, 500);
+                }
+            }
+        }
+
+        // Make "No" button run away from mouse
+        let noBtnTimeout;
+        noBtn.addEventListener('mouseenter', moveNoButton);
+        noBtn.addEventListener('touchstart', moveNoButton);
+
+        function moveNoButton(e) {
+            e.preventDefault();
+            
+            const container = document.querySelector('.buttons-container');
+            const containerRect = container.getBoundingClientRect();
+            
+            // Random position within a reasonable range
+            const maxX = 300;
+            const maxY = 150;
+            
+            const randomX = (Math.random() - 0.5) * maxX;
+            const randomY = (Math.random() - 0.5) * maxY;
+            
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+            
+            // Also make it smaller each time (more desperate)
+            const currentScale = parseFloat(getComputedStyle(noBtn).getPropertyValue('--scale') || 1);
+            const newScale = Math.max(currentScale * 0.9, 0.5);
+            noBtn.style.setProperty('--scale', newScale);
+            noBtn.style.transform = `scale(${newScale})`;
+        }
+
+        function sayYes() {
+            valentineQuestion.style.display = 'none';
+            successMessage.classList.add('show');
+            
+            // Create heart explosion effect
+            createHeartExplosion();
+        }
+
+        function createHeartExplosion() {
+            const hearts = ['❤️', '💕', '💖', '💗', '💝', '💞'];
+            
+            for (let i = 0; i < 30; i++) {
+                const heart = document.createElement('div');
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.position = 'fixed';
+                heart.style.left = '50%';
+                heart.style.top = '50%';
+                heart.style.fontSize = Math.random() * 30 + 20 + 'px';
+                heart.style.pointerEvents = 'none';
+                heart.style.zIndex = '1000';
+                
+                document.body.appendChild(heart);
+                
+                const angle = (Math.PI * 2 * i) / 30;
+                const velocity = 200 + Math.random() * 200;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+                
+                heart.animate([
+                    { 
+                        transform: 'translate(-50%, -50%) scale(0)',
+                        opacity: 1
+                    },
+                    { 
+                        transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(1)`,
+                        opacity: 0
+                    }
+                ], {
+                    duration: 2000,
+                    easing: 'cubic-bezier(0, .9, .57, 1)'
+                });
+                
+                setTimeout(() => heart.remove(), 2000);
+            }
+        }
+    </script>
+</body>
+</html>
